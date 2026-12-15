@@ -49,8 +49,16 @@ confirm-first flow.
    - **Linux / macOS / WSL:** run `close-remote-tab` via the Bash tool.
 
    If they pick `Cancel`, do nothing.
-3. After running it, the session is gone — do **not** attempt any further
-   response (you cannot report back).
+3. After running it:
+   - If it printed **"session will exit when this turn ends"** (Windows session
+     opened by `open-remote-tab`), **end your turn right away** with one short
+     line (e.g. "Closing this session."). No more tool calls and **no
+     `AskUserQuestion`** — a helper types `/exit` once the session is idle, and
+     an open question keeps it from going idle (it then falls back to a kill
+     after 5 minutes). Ending through `/exit` moves the session to the Archived
+     tab; a session that kills itself mid-turn stays in the session list.
+   - Otherwise ("session terminated …") the session is gone — do **not**
+     attempt any further response (you cannot report back).
 4. If the script errors (e.g. "could not locate the current claude session
    process"), the session is still alive — surface the error verbatim.
 
