@@ -54,9 +54,9 @@ confirm-first flow.
      opened by `open-remote-tab`), **end your turn right away** with one short
      line (e.g. "Closing this session."). No more tool calls and **no
      `AskUserQuestion`** — a helper types `/exit` once the session is idle, and
-     an open question keeps it from going idle (it then falls back to a kill
-     after 5 minutes). Ending through `/exit` moves the session to the Archived
-     tab; a session that kills itself mid-turn stays in the session list.
+     an open question keeps it from going idle (the helper then closes it only
+     after 5 minutes). Scheduled tasks and background commands left in the
+     session need no cleanup first: they stop with it.
    - Otherwise ("session terminated …") the session is gone — do **not**
      attempt any further response (you cannot report back).
 4. If the script errors (e.g. "could not locate the current claude session
